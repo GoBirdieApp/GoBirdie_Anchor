@@ -7,6 +7,10 @@ Versions should include algorithm changes, validation changes and packaging chan
 
 ## [0.1.1] - 20-10-2026
 
+### Removed
+
+- Withheld the partial-data gate (`partial_dataGate/` and the partial sandbox) from the public repository until it serves the MVP. The published path is carry-only profiles from stock distances and handicap.
+
 ### Fixed
 
 - Carry-only profiles no longer report higher launch with lower apex at high handicaps for the same carry; `maxHeightM` and `landingAngleDeg` are derived from the handicap-shaped flight (scratch metrics plus simulated delta) instead of fixed per-handicap offsets.

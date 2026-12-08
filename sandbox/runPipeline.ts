@@ -15,7 +15,7 @@ export function runSandboxPipeline(
   state: SandboxState,
   options: { gate?: 'carry_only' | 'partial' } = {},
 ): AnchorPipelineResult {
-  const gate = options.gate ?? 'partial';
+  const gate = options.gate ?? 'carry_only';
   const ids = selectedClubIds(state);
   const clubDistancesM: Record<string, number> = {};
   const trackmanProfiles: Record<string, ReturnType<typeof clubFormToPartialEntry>> = {};

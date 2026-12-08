@@ -17,17 +17,6 @@ export default function Launcher() {
           </p>
           <span className="launcher-card-action">Open carry sandbox →</span>
         </a>
-
-        <a className="launcher-card" href="/partial" target="_blank" rel="noopener noreferrer">
-          <h2>Partial-data gate</h2>
-          <p>
-            Subset of Launch Monitor fields per club. Estimation validation, feasibility checks, optional direct LM merge.
-          </p>
-          <span className="launcher-card-action">Open partial sandbox →</span>
-        </a>
-
-      
-
       </div>
     </div>
   );
