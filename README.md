@@ -10,10 +10,12 @@
 
 **Physics-backed club profile generation for GoBirdie.**
 
-GoBirdie Anchor converts a player's known club distances/partial data and handicap into a launch-monitor-style bag profile.
+GoBirdie Anchor converts a player's known club distances and handicap into a launch-monitor-style bag profile.
 For each selected club, it estimates internally consistent ball speed, launch angle, spin, apex, landing angle, and related shot data using calibrated golf-ball flight logic.
 
-This repository contains the public evaluation version of the Anchor pipeline. It is used when a player has stock carry distances but does not have a complete launch monitor session.
+This repository contains the public evaluation version of the Anchor pipeline. The MVP path is carry-only: stock carry distances and handicap, without a launch monitor session.
+
+Partial launch-monitor reconciliation is withheld from this repository for now. It does not yet serve the MVP.
 
 ---
 
@@ -28,7 +30,7 @@ GoBirdie Anchor fills that gap by:
 3. Validating physical feasibility so questionable inputs are surfaced as low-confidence estimates
 4. Exporting a complete bag profile that downstream GoBirdie systems can treat consistently with measured data
 
-The output is not intended to replace measured launch monitor data. It provides a transparent, physics-informed estimate when measured data is missing or incomplete.
+The output is not intended to replace measured launch monitor data. It provides a transparent, physics-informed estimate when measured data is missing.
 
 ---
 
@@ -51,7 +53,6 @@ In other words, Anchor is designed to be useful now and improve over time. The g
 | Layer               | Role                                                                                                        |
 | ------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `carry_onlyGate/`   | Carry-distance-only estimation path using LPGA-to-PGA anchor blending, handicap shaping, and launch solving |
-| `partial_dataGate/` | Partial launch monitor reconciliation when a player provides some measured fields                           |
 | `src/physics/`      | Point-mass RK4 ball-flight simulation with calibrated drag, lift, and spin decay                            |
 | `src/estimation/`   | Input validation and feasibility checks for player-supplied shot claims                                     |
 | `src/anchor/`       | Profile assembly, confidence scoring, and measured/estimated source handling                                |
@@ -136,10 +137,6 @@ GoBirdie_Anchor/
 │   ├── Default_Method.ts
 │   ├── anchorBlend.ts
 │   └── README.md
-├── partial_dataGate/
-│   ├── Partial_Method.ts
-│   ├── reconcile.ts
-│   └── README.md
 ├── src/
 │   ├── anchor/
 │   ├── constants/
@@ -179,12 +176,11 @@ Requirements: Node.js 20+ and npm 10+.
 
 Anchor is designed to fail visibly when input data is not plausible. Estimated profiles include:
 
-- Field-count validation for partial launch monitor inputs
 - Carry feasibility checks against club-specific launch and spin bands
 - Physics-based consistency checks for carry, apex, and landing angle
 - Confidence scoring and `lowConfidence` markers for downstream UI handling
 
-The current local test suite covers carry-only gate behavior, partial-data reconciliation, feasibility validation, calibration bounds, and physics integrator behavior.
+The current test suite covers carry-only gate behavior, feasibility validation, calibration bounds, and physics integrator behavior.
 
 ---
 

@@ -35,6 +35,11 @@ src/DEV.md
 # legacy
 src/methods/Default_Anchor_Method.ts
 
+# withheld until it serves the MVP
+src/partial/
+sandbox/src/partial/
+partial_dataGate/
+
 # OS and editor
 .DS_Store
 Thumbs.db

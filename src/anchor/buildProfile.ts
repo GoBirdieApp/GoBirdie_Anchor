@@ -1,8 +1,6 @@
 import type { TrackmanClubId } from '../types/clubs.js';
 import type { AnchorClubProfile, PartialTrackmanEntry, PersonalizedDefaults } from '../types/shot.js';
 import { CONFIDENCE_THRESHOLD } from '../constants/defaults.js';
-import { hasExtraBallFlightData } from '../estimation/validateParams.js';
-import { runPartialMethod } from '../../partial_dataGate/Partial_Method.js';
 import { runDefaultMethod } from '../methods/index.js';
 import { getAnchorCarryM, sideSpinRpmFromSpinAxis } from '../utils/carry.js';
 import { scoreConfidence } from './confidence.js';
@@ -86,38 +84,6 @@ export function buildAnchorProfile(input: AnchorCalcInput): AnchorClubProfile {
     const confidence = scoreConfidence(entry, countKnownFields(entry), false);
     const lowConfidence = confidence < CONFIDENCE_THRESHOLD;
     return { ...profile, confidence, lowConfidence };
-  }
-
-  if (entry && hasExtraBallFlightData(entry)) {
-    const partial = runPartialMethod(
-      clubId,
-      entry,
-      personalized,
-      clubDistancesM,
-      handicap,
-    );
-    const confidence = scoreConfidence(entry, partial.knownFieldCount, false);
-    const lowConfidence = confidence < CONFIDENCE_THRESHOLD;
-
-    return {
-      clubId,
-      carryM: partial.carryM,
-      ballSpeedMs: partial.ballSpeedMs,
-      launchAngleDeg: partial.launchAngleDeg,
-      spinRPM: partial.spinRPM,
-      sideSpinRPM: partial.sideSpinRPM,
-      spinAxisDeg: partial.spinAxisDeg,
-      launchDirectionDeg: partial.launchDirectionDeg,
-      effectiveMassKg: partial.effectiveMassKg,
-      maxHeightM: partial.maxHeightM,
-      landingAngleDeg: partial.landingAngleDeg,
-      confidence,
-      lowConfidence,
-      source: 'partial',
-      solvedFields: partial.solvedFields,
-      apexResidualM: partial.apexResidualM,
-      landingResidualDeg: partial.landingResidualDeg,
-    };
   }
 
   const carryOnly = runDefaultMethod(clubId, entry, personalized, clubDistancesM, handicap);

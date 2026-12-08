@@ -36,7 +36,7 @@ export {
 
 export { clubLaunchBand } from './methods/launchBands.js';
 
-export { runDefaultMethod, runPartialMethod } from './methods/index.js';
+export { runDefaultMethod } from './methods/index.js';
 
 export {
   derivePersonalizedDefaults,

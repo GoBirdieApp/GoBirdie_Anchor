@@ -18,7 +18,7 @@ Usage:
   npm run sandbox:cli -- [options]
 
 Options:
-  --preset <name>     carryOnly | partialEstimation | trackmanPath
+  --preset <name>     carryOnly | carryStock | trackmanPath
   --handicap <n>      Player handicap
   --trackman          Enable Trackman path (skip ≥2-param gate)
   --clubs <a,b,c>     Comma-separated club ids
@@ -27,7 +27,7 @@ Options:
 
 Examples:
   npm run sandbox:cli
-  npm run sandbox:cli -- --preset partialEstimation
+  npm run sandbox:cli -- --preset carryOnly
   npm run sandbox:cli -- --handicap 14 --clubs Driver,7-iron --json
 `);
   process.exit(0);
